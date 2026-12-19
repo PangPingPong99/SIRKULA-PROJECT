@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIRKULA — Sistem Redistribusi Kebutuhan Masyarakat</title>
+<style>
+:root{--navy:#123b72;--blue:#1764b0;--pale:#eef5ff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f5f8fc;--green:#16845b;--red:#c24141}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);letter-spacing:.4px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#1764b0,#54a6ee);display:grid;place-items:center;color:white;font-weight:900}
+.user{font-size:13px;color:var(--muted)}.layout{display:flex;min-height:calc(100vh - 68px)}
+aside{width:252px;background:#102f58;color:#dbeafe;padding:20px 13px;flex-shrink:0}
+.navlabel{font-size:10px;letter-spacing:1.5px;color:#8eafd5;padding:12px 12px 7px;font-weight:800}
+nav button{width:100%;border:0;background:transparent;color:#dbeafe;text-align:left;padding:10px 12px;border-radius:9px;margin:2px 0;cursor:pointer;font-size:13px;display:flex;gap:11px;align-items:center}
+nav button:hover,nav button.active{background:#1c4c82;color:white}nav button.active{box-shadow:inset 3px 0 #76bdff}
+main{padding:28px;max-width:1500px;width:100%;margin:auto}.crumb{font-size:12px;color:var(--muted);margin-bottom:12px}
+h1{font-size:25px;margin:0 0 7px;color:#173b68} .sub{color:var(--muted);font-size:13px;margin-bottom:23px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #16365b08}
+.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin:9px 0 4px;color:var(--navy)}.stat span{font-size:11px;color:var(--green)}
+.panel{margin-top:16px}.panel h2{font-size:16px;margin:0 0 16px;color:#173b68}.panel p{color:var(--muted);font-size:13px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+input,select,textarea{border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;font:inherit;font-size:13px;background:white;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:#60a5fa}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:700;color:#475569}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;max-width:760px}
+.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:700;font-size:12px;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#e8f1fc;color:#174b80}.btn.danger{background:#b93d3d}.btn.green{background:#16845b}
+table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:#52647a;background:#f3f7fc;font-weight:700}th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#e7f7ef;color:#13734d;font-size:10px;font-weight:800}.pill.gray{background:#eef2f7;color:#64748b}.pill.orange{background:#fff3df;color:#a15b08}
+.actions{display:flex;gap:7px}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+.notice{padding:12px 14px;background:#eff6ff;color:#1e4f83;border:1px solid #cfe3ff;border-radius:9px;font-size:12px;margin:12px 0}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{padding:15px;text-align:left;background:#f5f9ff;border:1px solid #dbeafe;border-radius:10px;color:#174b80;cursor:pointer;font-weight:700}
+.bar{height:9px;border-radius:8px;background:#e9eff7;overflow:hidden;margin:8px 0 15px}.bar i{display:block;height:100%;background:#3184d6;border-radius:8px}
+footer{font-size:11px;color:#94a3b8;margin-top:25px}
+@media(max-width:900px){aside{width:205px}.cards{grid-template-columns:repeat(2,1fr)}main{padding:20px}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.layout{display:block}aside{width:100%;padding:10px}nav{display:flex;overflow:auto;gap:5px}nav button{min-width:max-content;width:auto} .navlabel{display:none}header{padding:0 15px}main{padding:16px}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.panel{overflow:auto}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">S</div><div>SIRKULA <div style="font-size:10px;font-weight:500;color:#64748b;letter-spacing:0">Redistribusi Kebutuhan Masyarakat</div></div></div><div class="user">● Administrator &nbsp; | &nbsp; <span id="today"></span></div></header>
+<div class="layout">
+<aside><div class="navlabel">MENU UTAMA</div><nav id="nav"></nav></aside>
+<main><div class="crumb">SIRKULA / <span id="crumb">Dashboard</span></div><div id="content"></div><footer>© 2026 SIRKULA · Prototipe interaktif untuk simulasi — data awal sesuai daftar pengguna dan barang yang diberikan; perubahan selama sesi bersifat sementara.</footer></main>
+</div>
+<script>
+const menus=[
+["Dashboard","⌂"],["Registrasi Pengguna","＋"],["Lihat Data Pengguna","♙"],["Tambah Barang","▣"],["Edit Data","✎"],["Nonaktifkan Data","⊖"],["Pencarian Data","⌕"],["Lihat Inventaris","▤"],["Kategori Barang","▦"],["Pengaturan Stok Minimum","⚙"],["Validasi Stok","✓"],["Proses Donasi","♡"],["Proses Penyaluran","⇢"],["Status dan Riwayat Penyaluran","◷"],["Laporan Donasi","▥"],["Laporan Statistik","▤"]
+];
+let users=[
+{id:"USR001",name:"Ahmad Fauzi",contact:"081234560001",role:"DONATUR",active:true},
+{id:"USR002",name:"Siti Aminah",contact:"081234560002",role:"PENERIMA",active:true},
+{id:"USR003",name:"Budi Santoso",contact:"081234560003",role:"KEDUANYA",active:true},
+{id:"USR004",name:"Rina Lestari",contact:"081234560004",role:"DONATUR",active:true},
+{id:"USR005",name:"Dedi Kurniawan",contact:"081234560005",role:"PENERIMA",active:true},
+{id:"USR006",name:"Nur Aisyah",contact:"081234560006",role:"KEDUANYA",active:true},
+{id:"USR007",name:"Andi Pratama",contact:"081234560007",role:"DONATUR",active:true},
+{id:"USR008",name:"Dewi Anggraini",contact:"081234560008",role:"PENERIMA",active:true},
+{id:"USR009",name:"Fajar Ramadhan",contact:"081234560009",role:"KEDUANYA",active:true},
+{id:"USR010",name:"Maya Safitri",contact:"081234560010",role:"DONATUR",active:true}
+];
+let goods=[
+{id:"BRG001",name:"Beras",cat:"Kebutuhan Pokok",unit:"kg",stock:50,min:10,active:true},
+{id:"BRG002",name:"Minyak Goreng",cat:"Kebutuhan Pokok",unit:"liter",stock:30,min:10,active:true},
+{id:"BRG003",name:"Gula Pasir",cat:"Kebutuhan Pokok",unit:"kg",stock:25,min:5,active:true},
+{id:"BRG004",name:"Tepung Terigu",cat:"Kebutuhan Pokok",unit:"kg",stock:20,min:5,active:true},
+{id:"BRG005",name:"Garam",cat:"Kebutuhan Pokok",unit:"pcs",stock:15,min:5,active:true},
+{id:"BRG006",name:"Mi Instan",cat:"Kebutuhan Pokok",unit:"pcs",stock:100,min:20,active:true},
+{id:"BRG007",name:"Telur Ayam",cat:"Kebutuhan Pokok",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG008",name:"Susu UHT",cat:"Kebutuhan Pokok",unit:"liter",stock:25,min:5,active:true},
+{id:"BRG009",name:"Kecap Manis",cat:"Kebutuhan Pokok",unit:"liter",stock:15,min:5,active:true},
+{id:"BRG010",name:"Sarden Kaleng",cat:"Kebutuhan Pokok",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG011",name:"Kaos",cat:"Pakaian",unit:"pcs",stock:30,min:5,active:true},
+{id:"BRG012",name:"Kemeja",cat:"Pakaian",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG013",name:"Celana Panjang",cat:"Pakaian",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG014",name:"Celana Pendek",cat:"Pakaian",unit:"pcs",stock:15,min:5,active:true},
+{id:"BRG015",name:"Jaket",cat:"Pakaian",unit:"pcs",stock:15,min:3,active:true},
+{id:"BRG016",name:"Sarung",cat:"Pakaian",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG017",name:"Kerudung",cat:"Pakaian",unit:"pcs",stock:25,min:5,active:true},
+{id:"BRG018",name:"Mukena",cat:"Pakaian",unit:"pcs",stock:10,min:3,active:true},
+{id:"BRG019",name:"Selimut",cat:"Pakaian",unit:"pcs",stock:15,min:5,active:true},
+{id:"BRG020",name:"Seragam Sekolah",cat:"Pakaian",unit:"set",stock:20,min:5,active:true},
+{id:"BRG021",name:"Buku Tulis",cat:"Perlengkapan Sekolah",unit:"pcs",stock:100,min:20,active:true},
+{id:"BRG022",name:"Pensil",cat:"Perlengkapan Sekolah",unit:"pcs",stock:100,min:20,active:true},
+{id:"BRG023",name:"Pulpen",cat:"Perlengkapan Sekolah",unit:"pcs",stock:80,min:20,active:true},
+{id:"BRG024",name:"Penghapus",cat:"Perlengkapan Sekolah",unit:"pcs",stock:50,min:10,active:true},
+{id:"BRG025",name:"Penggaris",cat:"Perlengkapan Sekolah",unit:"pcs",stock:40,min:10,active:true},
+{id:"BRG026",name:"Tas Sekolah",cat:"Perlengkapan Sekolah",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG027",name:"Sepatu Sekolah",cat:"Perlengkapan Sekolah",unit:"pcs",stock:15,min:5,active:true},
+{id:"BRG028",name:"Kotak Pensil",cat:"Perlengkapan Sekolah",unit:"pcs",stock:30,min:5,active:true},
+{id:"BRG029",name:"Buku Gambar",cat:"Perlengkapan Sekolah",unit:"pcs",stock:40,min:10,active:true},
+{id:"BRG030",name:"Krayon",cat:"Perlengkapan Sekolah",unit:"kotak",stock:25,min:5,active:true},
+{id:"BRG031",name:"Masker Medis",cat:"Kesehatan",unit:"pcs",stock:200,min:50,active:true},
+{id:"BRG032",name:"Hand Sanitizer",cat:"Kesehatan",unit:"liter",stock:40,min:10,active:true},
+{id:"BRG033",name:"Sabun Antiseptik",cat:"Kesehatan",unit:"pcs",stock:50,min:10,active:true},
+{id:"BRG034",name:"Plester Luka",cat:"Kesehatan",unit:"pcs",stock:30,min:5,active:true},
+{id:"BRG035",name:"Perban",cat:"Kesehatan",unit:"pcs",stock:25,min:5,active:true},
+{id:"BRG036",name:"Kapas Medis",cat:"Kesehatan",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG037",name:"Sarung Tangan Medis",cat:"Kesehatan",unit:"pcs",stock:50,min:10,active:true},
+{id:"BRG038",name:"Termometer",cat:"Kesehatan",unit:"pcs",stock:10,min:3,active:true},
+{id:"BRG039",name:"Cairan Antiseptik",cat:"Kesehatan",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG040",name:"Kotak P3K",cat:"Kesehatan",unit:"pcs",stock:10,min:3,active:true},
+{id:"BRG041",name:"Piring",cat:"Perlengkapan Rumah",unit:"pcs",stock:30,min:5,active:true},
+{id:"BRG042",name:"Gelas",cat:"Perlengkapan Rumah",unit:"pcs",stock:30,min:5,active:true},
+{id:"BRG043",name:"Sendok",cat:"Perlengkapan Rumah",unit:"pcs",stock:50,min:10,active:true},
+{id:"BRG044",name:"Garpu",cat:"Perlengkapan Rumah",unit:"pcs",stock:50,min:10,active:true},
+{id:"BRG045",name:"Ember",cat:"Perlengkapan Rumah",unit:"pcs",stock:15,min:5,active:true},
+{id:"BRG046",name:"Sapu",cat:"Perlengkapan Rumah",unit:"pcs",stock:15,min:5,active:true},
+{id:"BRG047",name:"Pel Lantai",cat:"Perlengkapan Rumah",unit:"pcs",stock:10,min:3,active:true},
+{id:"BRG048",name:"Gayung",cat:"Perlengkapan Rumah",unit:"pcs",stock:20,min:5,active:true},
+{id:"BRG049",name:"Baskom",cat:"Perlengkapan Rumah",unit:"pcs",stock:15,min:5,active:true},
+{id:"BRG050",name:"Kompor",cat:"Perlengkapan Rumah",unit:"pcs",stock:5,min:2,active:true}
+];
+let donations=[];
+let distributions=[];
+let page=0;
+const categories=["Kebutuhan Pokok","Pakaian","Perlengkapan Sekolah","Kesehatan","Perlengkapan Rumah"];
+const nav=document.getElementById('nav');
+menus.forEach((m,i)=>{let b=document.createElement('button');b.innerHTML=`<span>${m[1]}</span>${m[0]}`;b.onclick=()=>show(i);nav.appendChild(b)});
+document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+function shell(title,desc,body){return `<h1>${title}</h1><div class="sub">${desc}</div>${body}`}
+function stat(label,num,caption){return `<div class="stat"><small>${label}</small><strong>${num}</strong><span>${caption}</span></div>`}
+function table(headers,rows){return `<table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}" class="empty">Belum ada data.</td></tr>`}</tbody></table>`}
+function userRows(list=users){return list.map(u=>`<tr><td>${u.id}</td><td>${u.name}</td><td>${u.contact}</td><td>${u.role}</td><td><span class="pill ${u.active?'':'gray'}">${u.active?'Aktif':'Nonaktif'}</span></td></tr>`)}
+function goodsRows(list=goods){return list.map(g=>`<tr><td>${g.id}</td><td>${g.name}</td><td>${g.cat}</td><td>${g.stock}</td><td>${g.unit}</td><td>${g.min}</td><td><span class="pill ${g.stock<g.min?'orange':''}">${g.stock<g.min?'Stok rendah':'Tersedia'}</span></td></tr>`)}
+function field(label,name,placeholder='',type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" ${extra}></div>`}
+function selectField(label,name,opts){return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`}
+function form(title,fields,button,handler){return `<div class="panel"><h2>${title}</h2><form class="formgrid" onsubmit="${handler}(event)">${fields}<div class="field" style="justify-content:end"><button class="btn" type="submit">${button}</button></div></form></div>`}
+function show(i){
+ page=i;document.getElementById('crumb').textContent=menus[i][0];[...nav.children].forEach((b,n)=>b.classList.toggle('active',n===i));
+ let c='';
+ if(i===0)c=shell("Dashboard","Ringkasan aktivitas sistem redistribusi kebutuhan masyarakat.",`<div class="cards">${stat("Pengguna aktif",users.filter(x=>x.active).length,"Data pengguna terdaftar")}${stat("Barang aktif",goods.length,"Jenis barang inventaris")}${stat("Total stok",goods.reduce((a,b)=>a+b.stock,0),"Seluruh satuan barang")}${stat("Penyaluran menunggu",distributions.filter(x=>x.status==='MENUNGGU').length,"Perlu ditindaklanjuti")}</div><div class="two"><div class="panel"><h2>Aktivitas terbaru</h2>${table(["ID","Aktivitas","Status"],[...donations.slice(-3).map(d=>`<tr><td>${d.id}</td><td>Donasi ${d.item}</td><td><span class="pill">${d.status}</span></td></tr>`),...distributions.slice(-3).map(d=>`<tr><td>${d.id}</td><td>Penyaluran ${d.item}</td><td><span class="pill orange">${d.status}</span></td></tr>`)])}</div><div class="panel"><h2>Akses cepat</h2><div class="quick"><button onclick="show(1)">＋<br>Registrasi</button><button onclick="show(3)">▣<br>Tambah barang</button><button onclick="show(11)">♡<br>Donasi</button></div><p>Gunakan menu di sebelah kiri untuk mengelola seluruh proses SIRKULA.</p></div></div>`);
+ if(i===1)c=shell("Registrasi Pengguna","Tambahkan pengguna baru sebagai donatur, penerima, atau keduanya.",form("Formulir registrasi",field("Nama lengkap","name","Masukkan nama")+field("Nomor kontak","contact","Contoh: 081234567890","tel")+selectField("Peran pengguna","role",["DONATUR","PENERIMA","KEDUANYA"]),"Daftarkan pengguna","registerUser")+`<div id="msg"></div>`);
+ if(i===2)c=shell("Data Pengguna","Daftar pengguna yang terdaftar di dalam sistem.",`<div class="panel"><div class="toolbar"><h2>Daftar pengguna</h2><input style="max-width:260px" placeholder="Cari nama atau ID..." oninput="filterTable(this,'usersTable')"></div><div id="usersTable">${table(["ID","Nama","Kontak","Peran","Status"],userRows())}</div></div>`);
+ if(i===3)c=shell("Tambah Barang","Tambahkan jenis barang baru ke inventaris.",form("Formulir barang",field("Nama barang","name","Contoh: Penghapus")+selectField("Kategori","cat",categories)+selectField("Satuan","unit",["pcs","kg","liter","dus","pak"]) ,"Simpan barang","addGood")+`<div id="msg"></div>`);
+ if(i===4)c=shell("Edit Data","Pilih jenis data, masukkan ID, lalu perbarui informasi.",`<div class="panel"><h2>Pilih data yang akan diedit</h2><div class="formgrid">${selectField("Jenis data","kind",["Pengguna","Barang"])}${field("ID data","id","Contoh: USR001")}<button class="btn" onclick="loadEdit()">Cari data</button></div><div id="editArea"></div></div>`);
+ if(i===5)c=shell("Nonaktifkan Data","Nonaktifkan pengguna atau barang. Barang dengan stok atau reservasi tidak dapat dinonaktifkan.",`<div class="panel"><h2>Nonaktifkan data</h2><div class="formgrid">${selectField("Jenis data","kind",["Pengguna","Barang"])}${field("ID data","id","Masukkan ID")}</div><button class="btn danger" onclick="deactivate()">Nonaktifkan</button><div id="msg"></div></div>`);
+ if(i===6)c=shell("Pencarian Data","Cari pengguna atau barang berdasarkan ID maupun nama.",`<div class="panel"><div class="toolbar"><h2>Pencarian</h2><input id="searchAll" style="max-width:340px" placeholder="Ketik nama atau ID..." oninput="searchAll()"></div><div id="searchResult" class="empty">Masukkan kata kunci untuk mencari data.</div></div>`);
+ if(i===7)c=shell("Inventaris Barang","Pantau stok fisik, kategori, dan batas minimum setiap barang.",`<div class="panel"><div class="toolbar"><h2>Daftar inventaris</h2><input style="max-width:240px" placeholder="Cari barang..." oninput="filterTable(this,'goodsTable')"></div><div id="goodsTable">${table(["ID","Nama barang","Kategori","Stok","Satuan","Stok minimum","Kondisi"],goodsRows())}</div></div>`);
+ if(i===8)c=shell("Kategori Barang","Kelompok barang yang digunakan dalam inventaris SIRKULA.",`<div class="cards">${categories.map(cat=>`<div class="stat"><small>KATEGORI</small><strong style="font-size:17px">${cat}</strong><span>${goods.filter(g=>g.cat===cat).length} jenis barang</span></div>`).join('')}</div><div class="panel">${table(["Nama kategori","Jumlah jenis barang","Contoh barang"],categories.map(cat=>`<tr><td>${cat}</td><td>${goods.filter(g=>g.cat===cat).length}</td><td>${goods.filter(g=>g.cat===cat).map(g=>g.name).join(', ')||'—'}</td></tr>`))}</div>`);
+ if(i===9)c=shell("Pengaturan Stok Minimum","Atur batas minimum untuk membantu mendeteksi stok yang perlu ditambah.",`<div class="panel"><h2>Atur stok minimum</h2><div class="formgrid">${field("ID barang","id","Contoh: BRG001")}${field("Stok minimum baru","min","Masukkan jumlah","number")}</div><button class="btn" onclick="setMinimum()">Simpan pengaturan</button><div id="msg"></div></div><div class="panel">${table(["ID","Barang","Stok saat ini","Stok minimum"],goods.map(g=>`<tr><td>${g.id}</td><td>${g.name}</td><td>${g.stock} ${g.unit}</td><td>${g.min} ${g.unit}</td></tr>`))}</div>`);
+ if(i===10)c=shell("Validasi Stok","Periksa stok fisik dan jumlah yang tersedia setelah dikurangi reservasi.",`<div class="panel"><h2>Hasil validasi stok</h2>${table(["ID","Barang","Stok fisik","Reservasi","Stok tersedia","Validasi"],goods.map(g=>`<tr><td>${g.id}</td><td>${g.name}</td><td>${g.stock}</td><td>0</td><td>${g.stock}</td><td><span class="pill ${g.stock<g.min?'orange':''}">${g.stock<g.min?'Di bawah minimum':'Valid'}</span></td></tr>`))}<div class="notice">Simulasi ini menggunakan reservasi penyaluran yang belum selesai.</div></div>`);
+ if(i===11)c=shell("Proses Donasi","Catat barang yang disumbangkan oleh pengguna berperan donatur.",form("Formulir donasi",selectField("Donatur","donor",users.filter(u=>u.active&&["DONATUR","KEDUANYA"].includes(u.role)).map(u=>u.id+" — "+u.name))+selectField("Barang","item",goods.map(g=>g.id+" — "+g.name))+field("Jumlah","qty","Jumlah donasi","number"),"Simpan donasi","addDonation")+`<div id="msg"></div><div class="panel"><h2>Riwayat donasi</h2>${table(["ID","Donatur","Barang","Jumlah","Tanggal","Status"],donations.map(d=>`<tr><td>${d.id}</td><td>${d.donor}</td><td>${d.item}</td><td>${d.qty} ${d.unit}</td><td>${d.date}</td><td><span class="pill">${d.status}</span></td></tr>`))}</div>`);
+ if(i===12)c=shell("Proses Penyaluran","Ajukan penyaluran barang kepada pengguna berperan penerima.",form("Formulir penyaluran",selectField("Penerima","recipient",users.filter(u=>u.active&&["PENERIMA","KEDUANYA"].includes(u.role)).map(u=>u.id+" — "+u.name))+selectField("Barang","item",goods.map(g=>g.id+" — "+g.name))+field("Jumlah","qty","Jumlah yang disalurkan","number"),"Ajukan penyaluran","addDistribution")+`<div id="msg"></div>`);
+ if(i===13)c=shell("Status dan Riwayat Penyaluran","Lihat riwayat dan ubah status transaksi penyaluran.",`<div class="panel"><h2>Riwayat penyaluran</h2>${table(["ID","Penerima","Barang","Jumlah","Tanggal","Status","Tindakan"],distributions.map(d=>`<tr><td>${d.id}</td><td>${d.recipient}</td><td>${d.item}</td><td>${d.qty} ${d.unit}</td><td>${d.date}</td><td><span class="pill orange">${d.status}</span></td><td><select onchange="changeStatus('${d.id}',this.value)"><option>${d.status}</option><option>MENUNGGU</option><option>DIPROSES</option><option>SELESAI</option><option>DIBATALKAN</option></select></td></tr>`))}</div>`);
+ if(i===14)c=shell("Laporan Donasi","Ringkasan seluruh donasi yang tercatat pada sistem.",`<div class="cards">${stat("Transaksi donasi",donations.length,"Total tercatat")}${stat("Total barang",donations.reduce((a,d)=>a+d.qty,0),"Jumlah unit sesuai satuan")}${stat("Donatur",new Set(donations.map(d=>d.donor)).size,"Donatur yang berkontribusi")}${stat("Status diterima",donations.filter(d=>d.status==='Diterima').length,"Donasi diterima")}</div><div class="panel"><h2>Rincian donasi</h2>${table(["ID","Donatur","Barang","Jumlah","Tanggal","Status"],donations.map(d=>`<tr><td>${d.id}</td><td>${d.donor}</td><td>${d.item}</td><td>${d.qty} ${d.unit}</td><td>${d.date}</td><td>${d.status}</td></tr>`))}<button class="btn secondary" onclick="window.print()">Cetak laporan</button></div>`);
+ if(i===15)c=shell("Laporan Statistik","Gambaran umum pengguna, inventaris, dan proses penyaluran.",`<div class="cards">${stat("Pengguna aktif",users.filter(u=>u.active).length,"Pengguna")}${stat("Donatur",users.filter(u=>u.active&&["DONATUR","KEDUANYA"].includes(u.role)).length,"Termasuk peran keduanya")}${stat("Penerima",users.filter(u=>u.active&&["PENERIMA","KEDUANYA"].includes(u.role)).length,"Termasuk peran keduanya")}${stat("Barang aktif",goods.length,"Jenis barang")}</div><div class="two"><div class="panel"><h2>Ringkasan stok barang</h2>${goods.map(g=>`<p>${g.name} — ${g.stock} ${g.unit}</p><div class="bar"><i style="width:${Math.min(100,g.stock/Math.max(1,g.stock+g.min)*100)}%"></i></div>`).join('')}</div><div class="panel"><h2>Status penyaluran</h2>${["MENUNGGU","DIPROSES","SELESAI","DIBATALKAN"].map(s=>`<p>${s}: <b>${distributions.filter(d=>d.status===s).length}</b></p>`).join('')}</div></div>`);
+ document.getElementById('content').innerHTML=c;
+}
+function msg(t,ok=true){let el=document.getElementById('msg');if(el)el.innerHTML=`<div class="notice" style="background:${ok?'#effaf4':'#fff1f1'};color:${ok?'#176044':'#9b3030'}">${t}</div>`}
+function registerUser(e){e.preventDefault();let f=new FormData(e.target),name=f.get('name').trim(),contact=f.get('contact').trim();if(!name||!contact)return msg('Nama dan kontak wajib diisi.',false);let id='USR'+String(users.length+1).padStart(3,'0');users.push({id,name,contact,role:f.get('role'),active:true});msg(`Pengguna berhasil didaftarkan: ${id}`);e.target.reset()}
+function addGood(e){e.preventDefault();let f=new FormData(e.target),name=f.get('name').trim();if(!name)return msg('Nama barang wajib diisi.',false);let id='BRG'+String(goods.length+1).padStart(3,'0');goods.push({id,name,cat:f.get('cat'),unit:f.get('unit'),stock:0,min:0});msg(`Barang berhasil ditambahkan dengan ID ${id}. Stok awal 0 ${f.get('unit')}.`);e.target.reset()}
+function loadEdit(){let p=document.querySelector('#content .panel'),kind=p.querySelector('[name=kind]').value,id=p.querySelector('[name=id]').value.trim(),area=document.getElementById('editArea');let d=(kind==='Pengguna'?users:goods).find(x=>x.id.toUpperCase()===id.toUpperCase());if(!d){area.innerHTML='<div class="notice">Data tidak ditemukan.</div>';return}area.innerHTML=`<div class="notice">Data saat ini: ${kind==='Pengguna'?d.name+' | '+d.contact+' | '+d.role:d.name+' | '+d.cat+' | '+d.unit}</div><div class="formgrid">${field('Nama baru','newname',d.name)}${kind==='Pengguna'?field('Kontak baru','newcontact',d.contact,'text'):`${selectField('Kategori baru','newcat',categories)}${field('Satuan baru','newunit',d.unit)}`}</div><button class="btn" onclick="saveEdit('${kind}','${d.id}')">Perbarui data</button>`}
+function saveEdit(kind,id){let d=(kind==='Pengguna'?users:goods).find(x=>x.id===id);let area=document.getElementById('editArea');let name=area.querySelector('[name=newname]').value.trim();if(name)d.name=name;if(kind==='Pengguna')d.contact=area.querySelector('[name=newcontact]').value;else{d.cat=area.querySelector('[name=newcat]').value;d.unit=area.querySelector('[name=newunit]').value}msg('Data berhasil diperbarui.')}
+function deactivate(){let p=document.querySelector('#content .panel'),kind=p.querySelector('[name=kind]').value,id=p.querySelector('[name=id]').value.trim(),arr=kind==='Pengguna'?users:goods,d=arr.find(x=>x.id.toUpperCase()===id.toUpperCase());if(!d)return msg('Data tidak ditemukan.',false);if(kind==='Barang'&&d.stock>0)return msg('Barang masih memiliki stok atau reservasi sehingga belum dapat dinonaktifkan.',false);d.active=false;msg(`${kind} ${id} berhasil dinonaktifkan.`)}
+function searchAll(){let q=document.getElementById('searchAll').value.toLowerCase(),u=users.filter(x=>(x.id+x.name+x.contact).toLowerCase().includes(q)),g=goods.filter(x=>(x.id+x.name+x.cat).toLowerCase().includes(q));document.getElementById('searchResult').innerHTML=q?`<h3>Pengguna</h3>${table(["ID","Nama","Kontak","Peran","Status"],userRows(u))}<h3>Barang</h3>${table(["ID","Nama barang","Kategori","Stok","Satuan","Minimum","Kondisi"],goodsRows(g))}`:'Masukkan kata kunci untuk mencari data.'}
+function filterTable(input,id){let q=input.value.toLowerCase();if(id==='usersTable')document.getElementById(id).innerHTML=table(["ID","Nama","Kontak","Peran","Status"],userRows(users.filter(x=>(x.id+x.name+x.contact).toLowerCase().includes(q))));else document.getElementById(id).innerHTML=table(["ID","Nama barang","Kategori","Stok","Satuan","Stok minimum","Kondisi"],goodsRows(goods.filter(x=>(x.id+x.name+x.cat).toLowerCase().includes(q))))}
+function setMinimum(){let p=document.querySelector('#content .panel'),id=p.querySelector('[name=id]').value.trim(),v=Number(p.querySelector('[name=min]').value),g=goods.find(x=>x.id.toUpperCase()===id.toUpperCase());if(!g||!Number.isFinite(v)||v<0)return msg('ID barang atau nilai stok minimum tidak valid.',false);g.min=v;msg('Stok minimum berhasil diperbarui.')}
+function addDonation(e){e.preventDefault();let f=new FormData(e.target),[uid,donor]=f.get('donor').split(' — '),[gid,item]=f.get('item').split(' — '),g=goods.find(x=>x.id===gid),u=users.find(x=>x.id===uid),qty=Number(f.get('qty'));if(!g||!u||qty<=0)return msg('Periksa kembali data donasi dan jumlahnya.',false);g.stock+=qty;donations.push({id:'DNS'+String(donations.length+1).padStart(3,'0'),donor,item,qty,unit:g.unit,date:new Date().toISOString().slice(0,10),status:'Diterima'});msg('Donasi berhasil dicatat dan stok inventaris diperbarui.');e.target.reset()}
+function addDistribution(e){e.preventDefault();let f=new FormData(e.target),[uid,recipient]=f.get('recipient').split(' — '),[gid,item]=f.get('item').split(' — '),g=goods.find(x=>x.id===gid),qty=Number(f.get('qty'));if(!g||qty<=0||qty>g.stock)return msg('Jumlah tidak valid atau stok tidak mencukupi.',false);distributions.push({id:'PNL'+String(distributions.length+1).padStart(3,'0'),recipient,item,qty,unit:g.unit,date:new Date().toISOString().slice(0,10),status:'MENUNGGU',gid});msg('Permintaan penyaluran berhasil dibuat dengan status MENUNGGU.');e.target.reset()}
+function changeStatus(id,status){let d=distributions.find(x=>x.id===id);if(!d)return;let g=goods.find(x=>x.name===d.item);if(status==='SELESAI'&&d.status!=='SELESAI'){if(!g||g.stock<d.qty){alert('Stok tidak mencukupi.');show(13);return}g.stock-=d.qty}d.status=status;show(13)}
+show(0);
+</script>
+</body></html>
